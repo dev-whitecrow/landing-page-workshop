@@ -11,7 +11,8 @@
 1. **Cloudflare 무료 가입**
    - [Cloudflare](https://dash.cloudflare.com/)에서 이메일로 무료 계정을 만듭니다. (카드 등록 불필요)
 2. **Web3Forms 무료 Access Key 발급**
-   - [Web3Forms](https://web3forms.com/)에서 별도 회원가입 없이 리드를 받아볼 이메일 주소만 입력해 Access Key를 발급받습니다. (월 250건 무료)
+   - [Web3Forms](https://web3forms.com/)에서 무료 가입 후 새 폼(프로젝트)을 만들어 Access Key를 발급받습니다. (월 250건 무료)
+   - 생성 중 웹사이트 주소(Website URL) 입력 칸이 나오면 아직 배포 전이므로 `https://example.com`을 그대로 입력해도 정상 작동합니다. (도메인 제한 옵션은 건드리지 마세요.)
 3. **Meta 데이터세트(구 픽셀) ID 확인 (선택)**
    - 메타 이벤트 관리자에서 발급한 15~16자리 숫자 ID를 준비합니다. 아직 없다면 진행 중 3분 만에 ID만 발급받거나, 테스트 모드(`TEST_MODE`)로 랜딩페이지부터 배포한 뒤 `/meta-ads-setup`으로 이어서 세팅할 수 있습니다.
 

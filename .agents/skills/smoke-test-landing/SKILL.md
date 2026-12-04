@@ -89,7 +89,7 @@ description: >-
 
 1. `references/meta-signal-spec.md`를 읽는다.
 2. 사용자에게 아래 2가지 값을 요청한다.
-* **Web3Forms Access Key:** 아직 없다면 `https://web3forms.com`에서 이메일만 입력해 30초 만에 무료 키를 받도록 안내.
+* **Web3Forms Access Key:** 아직 없다면 `https://web3forms.com`에서 무료 가입 후 새 폼(프로젝트)을 만들어 Access Key를 복사하도록 안내. (웹사이트 URL 입력 칸이 나오면 아직 배포 전이므로 `https://example.com`을 그대로 입력해도 무료 플랜에서는 배포 후 정상 작동함을 안내하고, 도메인 제한 옵션은 건드리지 않게 한다.)
 * **Meta 데이터세트(구 픽셀) ID (숫자 15~16자리):** 아래 3가지 중 하나를 선택하게 한다.
   1. 이미 15~16자리 ID가 있음 → 바로 입력.
   2. 아직 없지만 지금 발급(3~5분, 카드·광고계정 불필요) → `.agents/skills/meta-ads-setup/SKILL.md`의 **Stage 1**만 안내해 ID를 확보한다. 페북 계정 미보유·제한·2회 막힘 시 즉시 `"TEST_MODE"`로 우회한다.
