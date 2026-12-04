@@ -12,8 +12,8 @@
    - [Cloudflare](https://dash.cloudflare.com/)에서 이메일로 무료 계정을 만듭니다. (카드 등록 불필요)
 2. **Web3Forms 무료 Access Key 발급**
    - [Web3Forms](https://web3forms.com/)에서 별도 회원가입 없이 리드를 받아볼 이메일 주소만 입력해 Access Key를 발급받습니다. (월 250건 무료)
-3. **Meta Pixel ID 확인**
-   - 메타 이벤트 관리자에서 발급한 15~16자리 숫자 ID를 준비합니다. 아직 없다면 테스트 모드로 먼저 제작한 뒤 광고 집행 전 교체할 수 있습니다.
+3. **Meta 데이터세트(구 픽셀) ID 확인 (선택)**
+   - 메타 이벤트 관리자에서 발급한 15~16자리 숫자 ID를 준비합니다. 아직 없다면 진행 중 3분 만에 ID만 발급받거나, 테스트 모드(`TEST_MODE`)로 랜딩페이지부터 배포한 뒤 `/meta-ads-setup`으로 이어서 세팅할 수 있습니다.
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### 방법 2. CLI 사용자용
 
-Node.js 환경이 이미 구성되어 있다면 스킬을 바로 설치한 뒤 `/smoke-test-landing` 명령어로 시작합니다.
+Node.js 환경이 이미 구성되어 있다면 스킬을 바로 설치한 뒤 `/smoke-test-landing` 명령어로 시작합니다. (메타 광고주·파트너 사전 세팅만 단독으로 진행하려면 `/meta-ads-setup` 사용)
 
 ```bash
 npx skills add dev-whitecrow/landing-page-workshop
@@ -48,21 +48,25 @@ npx skills add dev-whitecrow/landing-page-workshop
 | --- | --- |
 | **Phase 0** | 작업 상태 복구 및 Node.js 환경 확인 (설치 실패 시 CLI 없는 우회 배포 모드 자동 전환) |
 | **Phase 1** | 기획 로그 분석, 메타 광고 훅 연계 인터뷰, 전환 목표 확정 |
-| **Phase 2** | 모바일 전환 특화 와이어프레임 3종 중 선택 및 한글 타이포그래피 기반 페이지 구현 |
-| **Phase 3** | Web3Forms 리드 수집, 허니팟·타임트랩 스팸 방어, UTM 자동 캡처 및 Meta Pixel 3단계 이벤트 배선 |
+| **Phase 2** | 업종별 5개 팔레트·4종 CSS 시각 앵커·레고식 섹션 선택 및 `page-spec.json` 결정론적 렌더링 (CLI 불가 시 우회 템플릿 사용) |
+| **Phase 3** | Web3Forms 리드 수집, 허니팟·타임트랩 스팸 방어, UTM 자동 캡처 및 Meta 데이터세트 ID(미보유 시 3분 발급 또는 `TEST_MODE`) 배선 |
 | **Phase 4** | 배포 전 자동 검증 스크립트 실행 및 모바일 화면 CRO 7단계 자가 감수 |
 | **Phase 5** | Cloudflare 무료 배포 (CLI 자동 배포 또는 `dist` 폴더 드래그 앤 드롭 업로드) |
+| **Advanced** | (`/meta-ads-setup`) 실제 광고 집행 전 세팅: 인스타 프로페셔널·페북 페이지·광고계정·결제 등록, 대행사 파트너 권한 부여, `TEST_MODE` 재연동 |
 
 ---
 
 ## 저장소 구조
 
 ```text
-.agents/skills/smoke-test-landing/
-├── SKILL.md                  # Phase 0~5 상태 머신 오케스트레이터
-├── references/               # 카피, 디자인 가드레일, 메타 이벤트, 배포 지침
-├── assets/                   # 컨텍스트 템플릿, 고정 트래킹 모듈, 와이어프레임 3종
-└── scripts/                  # 배포 전 필수 항목 자동 검사 스크립트
+.agents/skills/
+├── smoke-test-landing/
+│   ├── SKILL.md                  # Phase 0~5 상태 머신 오케스트레이터 (v2.1)
+│   ├── references/               # 카피, 디자인 선택·CRO 가드레일, 메타 이벤트, 배포 지침
+│   ├── assets/                   # 컨텍스트 템플릿, page-spec 예제, 고정 트래킹 모듈, 무CLI 우회 템플릿
+│   └── scripts/                  # 결정론적 HTML 렌더러(render-page.mjs) 및 배포 전 자동 검사 스크립트
+└── meta-ads-setup/
+    └── SKILL.md                  # Advanced: Meta 데이터세트·광고주·대행사 파트너 온보딩 코파일럿
 ```
 
 ---

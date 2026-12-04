@@ -77,11 +77,12 @@
   }
 
   // 3. UTM 및 fbclid 자동 캡처 (새로고침 유지)
+  const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
+
   function captureAttribution() {
-    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
     const params = new URLSearchParams(window.location.search);
     const saved = {};
-    keys.forEach(function (k) {
+    ATTRIBUTION_KEYS.forEach(function (k) {
       const val = params.get(k) || sessionStorage.getItem("st_" + k) || "";
       if (val) {
         sessionStorage.setItem("st_" + k, val);
@@ -145,8 +146,9 @@
       formData.set("access_key", accessKey);
       formData.set("subject", "[스모크테스트 리드] " + document.title);
       formData.set("page_url", window.location.href);
-      Object.keys(attribution).forEach(function (k) {
-        formData.set(k, attribution[k]);
+      ATTRIBUTION_KEYS.forEach(function (k) {
+        const fallback = k === "utm_source" ? "direct" : "-";
+        formData.set(k, attribution[k] || fallback);
       });
 
       try {

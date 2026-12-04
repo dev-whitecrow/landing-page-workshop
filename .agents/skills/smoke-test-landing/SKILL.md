@@ -90,7 +90,10 @@ description: >-
 1. `references/meta-signal-spec.md`를 읽는다.
 2. 사용자에게 아래 2가지 값을 요청한다.
 * **Web3Forms Access Key:** 아직 없다면 `https://web3forms.com`에서 이메일만 입력해 30초 만에 무료 키를 받도록 안내.
-* **Meta Pixel ID (숫자 15~16자리):** 아직 준비되지 않았다면 `"TEST_MODE"`로 임시 진행하되, 광고 집행 전 반드시 채워야 함을 경고.
+* **Meta 데이터세트(구 픽셀) ID (숫자 15~16자리):** 아래 3가지 중 하나를 선택하게 한다.
+  1. 이미 15~16자리 ID가 있음 → 바로 입력.
+  2. 아직 없지만 지금 발급(3~5분, 카드·광고계정 불필요) → `.agents/skills/meta-ads-setup/SKILL.md`의 **Stage 1**만 안내해 ID를 확보한다. 페북 계정 미보유·제한·2회 막힘 시 즉시 `"TEST_MODE"`로 우회한다.
+  3. 광고 세팅은 나중에 하고 일단 랜딩페이지부터 완성 → `"TEST_MODE"`로 즉시 진행하되, 광고 집행 전 반드시 교체해야 함을 경고한다.
 
 
 3. 값 주입:
@@ -135,4 +138,5 @@ description: >-
 * `references/cloudflare-deploy.md`의 Direct Upload 3단계 안내를 제공한다.
 
 
-4. 배포 완료 후 발급된 라이브 URL과 `references/meta-signal-spec.md`의 **실제 배포 후 Meta 이벤트 관리자 테스트 방법**을 안내하고 종료한다.
+4. 배포 완료 후 발급된 라이브 URL과 `references/meta-signal-spec.md`의 **실제 배포 후 Meta 이벤트 관리자 테스트 방법**을 안내한다.
+5. **Advanced 세션 안내 (선택):** 실제 메타 광고 집행 전 미리 해두어야 할 세팅(페이스북 페이지·인스타 연결, 광고 계정·결제 등록, 대행사 파트너 권한 부여) 또는 `"TEST_MODE"`로 배포한 픽셀 ID 교체가 필요하면 `/meta-ads-setup`을 입력해 이어서 진행할 수 있음을 안내하고 종료한다.

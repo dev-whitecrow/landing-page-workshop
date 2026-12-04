@@ -74,7 +74,9 @@ build/
 # 7. 스모크 테스트 워크숍 런타임 & 로컬 작업 파일
 # ==========================================
 .smoke-test-state.json
+.meta-ads-setup-state.json
 smoke-test-context.md
+page-spec.json
 wrangler.jsonc
 .wrangler/
 *_Business_Planning_Log*.md
