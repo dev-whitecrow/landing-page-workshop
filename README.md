@@ -1,39 +1,75 @@
-# ACTS29 특별 강의: 비전공자를 위한 AI 랜딩페이지 워크숍
-## 강의 실습을 통해 만들어진 참가자의 랜딩페이지입니다.
+# ACTS29 스모크 테스트 랜딩페이지 워크숍 v.1.1.0
+
+비개발자 초기 창업가가 개발, 디자인, 트래킹 설정에 시간을 쓰지 않고 메타 광고 기반 스모크 테스트용 랜딩페이지를 기획부터 배포까지 한 번에 끝내는 AI 에이전트 스킬입니다.
 
 ---
 
-## 🚀 실습 전 준비사항 (필독)
+## 실습 전 준비사항 (웹에서 2분, 프로그램 설치·카드 등록 불필요)
 
-이 프로젝트는 코딩을 모르는 비개발자도 AI와 대화하며 자신만의 랜딩페이지를 기획하고 배포할 수 있도록 돕는 실습 환경입니다. 원활한 실습을 위해 다음 두 가지를 미리 준비해주세요.
+별도 프로그램을 미리 설치할 필요가 없습니다. Node.js 설치부터 배포까지 AI가 진행하며, 아래 3가지만 브라우저에서 미리 챙겨두면 됩니다.
 
-### 1. GitHub 가입 및 로그인
-작성한 코드를 무료로 호스팅(웹사이트 배포)하기 위해 GitHub 계정이 필요합니다.
-- [GitHub](https://github.com/)에 접속하여 회원가입을 완료해주세요.
-- 현재 사용 중인 개발 환경(VS Code, Cursor 등)에서 GitHub 계정으로 로그인 연동을 해두세요.
-
-### 2. 구글 폼(Google Forms) 생성
-랜딩페이지에서 고객의 정보(사전 예약 등)를 받기 위한 간단한 폼을 만듭니다.
-- [구글 폼](https://docs.google.com/forms/)에 접속하여 새 설문지를 만드세요.
-- **이름**과 **이메일(또는 전화번호)** 정도의 간단한 질문 1~2개만 추가합니다.
-- 복잡한 서버 개발 없이 이 구글 폼을 데이터베이스로 활용할 예정입니다.
+1. **Cloudflare 무료 가입**
+   - [Cloudflare](https://dash.cloudflare.com/)에서 이메일로 무료 계정을 만듭니다. (카드 등록 불필요)
+2. **Web3Forms 무료 Access Key 발급**
+   - [Web3Forms](https://web3forms.com/)에서 별도 회원가입 없이 리드를 받아볼 이메일 주소만 입력해 Access Key를 발급받습니다. (월 250건 무료)
+3. **Meta Pixel ID 확인**
+   - 메타 이벤트 관리자에서 발급한 15~16자리 숫자 ID를 준비합니다. 아직 없다면 테스트 모드로 먼저 제작한 뒤 광고 집행 전 교체할 수 있습니다.
 
 ---
 
-## 🪄 AI 워크플로우 시작하기
+## 시작하기
 
-준비가 끝났다면, 화면 우측(또는 좌측)에 있는 **AI 채팅창**을 열고 아래 명령어를 그대로 복사해서 붙여넣고 엔터를 치세요!
+### 방법 1. 비개발자용 (Antigravity 채팅창 복붙)
 
-> `/landing-page-wizard`
+영문으로 된 빈 폴더(예: `my-smoke-test`)를 Antigravity에서 연 뒤, 새 채팅창에 아래 프롬프트를 그대로 복사해 붙여넣으세요.
 
-위 명령어를 입력하면 AI(안티그래비티)가 친절한 마법사(Wizard)가 되어 기획부터 개발, 배포까지 단계별로 여러분을 안내할 것입니다. AI의 질문에 편하게 대답하며 티키타카를 즐겨보세요!
+```md
+안녕? 나는 코딩을 모르는 비전공자야. 지금부터 메타 광고 테스트용 나만의 랜딩페이지를 만들고 배포까지 끝내고 싶어.
+아래 순서대로 작업을 진행해줘.
+
+0. 현재 열려있는 폴더 이름이 영문 소문자, 숫자, 하이픈(-)으로만 이루어져 있는지 확인해줘. 한글이나 띄어쓰기가 있으면 작업을 멈추고 "영문으로 된 새 폴더(예: my-smoke-test)를 만들어 열어주세요"라고 안내해줘.
+1. 폴더 이름이 적합하다면 Git을 사용하지 말고 OS 기본 도구(macOS는 curl+unzip, Windows는 PowerShell Invoke-WebRequest+Expand-Archive)로 `https://github.com/dev-whitecrow/landing-page-workshop/archive/refs/heads/main.zip` 파일을 내려받아 압축을 푼 뒤, 내부의 `.agents` 폴더를 현재 작업 폴더 루트로 옮기고 임시 다운로드 파일은 삭제해줘.
+2. 완료되면 `.agents/skills/smoke-test-landing/SKILL.md` 파일을 꼼꼼히 읽고 Phase 0부터 나를 안내해줘.
+```
+
+### 방법 2. CLI 사용자용
+
+Node.js 환경이 이미 구성되어 있다면 스킬을 바로 설치한 뒤 `/smoke-test-landing` 명령어로 시작합니다.
+
+```bash
+npx skills add dev-whitecrow/landing-page-workshop
+```
 
 ---
 
-- Developed by [WHITECROW](https://thewhitecrow.co)
-- [taste-skill project](https://github.com/leonxlnx/taste-skill) and [awesome-design-md project](https://github.com/voltagent/awesome-design-md) has been used and modified for this project. Feel free to use or modify these projects for your own purposes, but please give credit to the original authors.
-- [이메일 문의](mailto:squad.whitecrow@gmail.com)
-- [github](https://github.com/dev-whitecrow)
+## 워크플로우 구성
 
-이 자료는 whitecrow에 의해 만들어진 지적재산으로 무단 도용 및 재배포를 엄격히 금합니다.
-(if you need to use this material for educational purposes, please contact us at the email address above)
+| 단계 | 주요 내용 |
+| --- | --- |
+| **Phase 0** | 작업 상태 복구 및 Node.js 환경 확인 (설치 실패 시 CLI 없는 우회 배포 모드 자동 전환) |
+| **Phase 1** | 기획 로그 분석, 메타 광고 훅 연계 인터뷰, 전환 목표 확정 |
+| **Phase 2** | 모바일 전환 특화 와이어프레임 3종 중 선택 및 한글 타이포그래피 기반 페이지 구현 |
+| **Phase 3** | Web3Forms 리드 수집, 허니팟·타임트랩 스팸 방어, UTM 자동 캡처 및 Meta Pixel 3단계 이벤트 배선 |
+| **Phase 4** | 배포 전 자동 검증 스크립트 실행 및 모바일 화면 CRO 7단계 자가 감수 |
+| **Phase 5** | Cloudflare 무료 배포 (CLI 자동 배포 또는 `dist` 폴더 드래그 앤 드롭 업로드) |
+
+---
+
+## 저장소 구조
+
+```text
+.agents/skills/smoke-test-landing/
+├── SKILL.md                  # Phase 0~5 상태 머신 오케스트레이터
+├── references/               # 카피, 디자인 가드레일, 메타 이벤트, 배포 지침
+├── assets/                   # 컨텍스트 템플릿, 고정 트래킹 모듈, 와이어프레임 3종
+└── scripts/                  # 배포 전 필수 항목 자동 검사 스크립트
+```
+
+---
+
+* Developed by [WHITECROW](https://thewhitecrow.co)
+* [이메일 문의](mailto:squad.whitecrow@gmail.com)
+* [GitHub](https://github.com/dev-whitecrow)
+
+이 자료는 WHITECROW에 의해 만들어진 지적재산으로 무단 도용 및 재배포를 엄격히 금합니다.
+(교육 목적 사용 문의는 위 이메일로 연락해 주세요.)
