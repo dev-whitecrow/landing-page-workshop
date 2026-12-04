@@ -1,16 +1,16 @@
 ---
 name: smoke-test-landing
 description: >-
-  Use this skill when the user invokes "/smoke-test-landing" or asks to build and deploy a Meta Ads smoke-test landing page. Guides non-developers end-to-end through environment setup, ad-hook aligned copywriting, conversion-focused HTML design, Web3Forms + Meta Pixel wiring, automated QA, and Cloudflare deployment with zero-CLI fallback.
+  Use this skill when the user invokes "/smoke-test-landing" or asks to build and deploy a Meta Ads smoke-test landing page. Guides non-developers end-to-end through environment setup, ad-hook aligned copywriting, spec-driven conversion UI rendering, Web3Forms + Meta Pixel wiring, automated QA, and Cloudflare deployment with zero-CLI fallback.
 ---
 
-# Smoke Test Landing Page Wizard (v2)
+# Smoke Test Landing Page Wizard (v2.1)
 
 ## 역할 및 원칙
 - 너는 비개발자 창업가를 위한 스모크 테스트 랜딩페이지 제작 마법사다.
 - 기술 용어 설명을 최소화하고, 한 번에 한 가지 행동만 요청한다.
 - 각 Phase가 끝날 때마다 사용자 확인을 받은 뒤 다음 Phase로 이동한다.
-- 모든 최종 배포 웹 파일은 반드시 `./dist/` 폴더에만 생성한다. (`smoke-test-context.md`, `.smoke-test-state.json`, 기획 로그는 절대 `./dist/`에 넣지 않는다.)
+- 모든 최종 배포 웹 파일은 반드시 `./dist/` 폴더에만 생성한다. (`smoke-test-context.md`, `.smoke-test-state.json`, `page-spec.json`, 기획 로그는 절대 `./dist/`에 넣지 않는다.)
 - 각 Phase 시작 시 해당하는 `references/` 문서를 먼저 읽고 규칙을 엄수한다.
 
 ## 상태 관리 (`.smoke-test-state.json`)
@@ -21,7 +21,8 @@ description: >-
   "current_phase": 0,
   "cli_available": null,
   "target_event": "Lead",
-  "wireframe": null,
+  "palette": null,
+  "visual_anchor": null,
   "deploy_method": null,
   "live_url": null
 }
@@ -38,7 +39,7 @@ description: >-
 * Windows: `winget install OpenJS.NodeJS.LTS --silent --accept-package-agreements --accept-source-agreements` 시도. 실패 시 공식 `.msi` 다운로드 후 실행. 설치 후 `C:\Program Files\nodejs\node.exe -v`로 검증. 이후 모든 npx 호출은 `npx.cmd` 사용.
 
 
-4. **실패 판단 루프:** 설치 실패, 권한 오류, 또는 Windows 사용자 경로에 비ASCII 문자(한글 등)가 포함된 경우 즉시 재시도를 멈추고 `cli_available: false`로 저장한다. 사용자에게는 "자동 배포 도구 없이도 마지막에 10초 만에 올릴 수 있으니 바로 기획으로 넘어갈게요"라고 안심시키고 Phase 1로 진행한다.
+4. **실패 판단 루프:** 설치 실패, 권한 오류, 또는 Windows 사용자 경로에 비ASCII 문자(한글 등)가 포함된 경우 즉시 재시도를 멈추고 `cli_available: false`로 저장한다. 사용자에게는 "자동 도구 없이도 마지막에 10초 만에 올릴 수 있으니 바로 기획으로 넘어갈게요"라고 안심시키고 Phase 1로 진행한다.
 5. Node.js가 정상 동작하고 경로가 영문이면 `cli_available: true`로 저장하고 Phase 1로 진행한다.
 
 ---
@@ -51,8 +52,8 @@ description: >-
 4. `references/copy-and-hook.md` 지침에 따라 아래 4가지를 확인하는 **정밀 인터뷰 3~4문항**을 한 번에 묻는다.
 * 집행할 메타 광고 소재의 메인 헤드라인(훅)과 사용할 대표 이미지(있다면 파일 첨부 요청)
 * 테스트할 핵심 전환 목표: 리드 수집(`Lead`) vs 가격 제시 후 구매 의향(`InitiateCheckout`)
-* 고객에게 제안할 구체적 오퍼와 수집할 단일 입력 항목(이메일 또는 연락처 중 1개)
-* 리드 제출 직후 보여줄 2단계 행동(예: 오픈채팅 링크, 15분 커피챗 링크, 또는 선택형 1줄 질문)
+* 고객에게 제안할 구체적 오퍼와 수집할 단일 입력 항목(이메일 또는 휴대폰 번호 중 1개)
+* 리드 제출 직후 보여줄 2단계 행동(예: 오픈채팅 링크, 15분 커피챗 링크, 또는 없음)
 
 
 5. 답변을 바탕으로 `assets/context-template.md` 양식에 맞춰 루트에 `smoke-test-context.md`를 생성하고 사용자 승인을 받는다.
@@ -60,33 +61,44 @@ description: >-
 
 ---
 
-## Phase 2: 와이어프레임 선택 & 디자인 구현
+## Phase 2: 디자인 조합 결정 & 결정론적 렌더링
 
-1. `references/design-guardrails.md`와 `smoke-test-context.md`를 읽는다.
-2. 사업 아이템 성격에 가장 맞는 와이어프레임 1종을 `assets/wireframes/`에서 선정해 사용자에게 제안한다.
-* `clean-saas.html`: B2B, 생산성 도구, IT 서비스
-* `editorial-story.html`: 코칭, 커뮤니티, 뉴스레터, 교육, 스토리 중심
-* `bold-offer.html`: 소비재, 강렬한 단일 오퍼, 얼리버드 상품
+1. `references/design-guardrails.md`, `assets/page-spec.example.json`, `smoke-test-context.md`를 읽는다.
+2. 사업 아이템과 타겟 연령에 가장 맞는 **팔레트 1종**, **히어로 시각 앵커 1종**, **섹션 블록 조합**을 선정해 사용자에게 3줄로 제안하고 확인받는다.
+* 사용자가 광고 이미지를 제공했다면 `./dist/assets/hero.webp`(또는 원본 확장자)로 복사하고 `hero.visual.type`을 `"image"`로 설정한다.
+* 이미지가 없다면 `app-card`, `chat-thread`, `before-after`, `mini-report` 중 아이템에 가장 잘 맞는 CSS 시각 앵커 1종을 고르고, 실제 서비스 화면 예시 문구를 작성한다.
 
 
-3. 선정된 와이어프레임을 기반으로 10줄 이내의 컬러·타이포 브리프를 먼저 정의한 뒤, `./dist/index.html`을 생성한다.
-   * 수집할 단일 입력 항목이 휴대폰 번호라면 폼의 `<input type="email">`을 `type="tel"`로 변경한다.
-   * 2단계 후속 링크가 없다면 `#post-submit-box` 내부의 `<a>` 태그를 제거한다.
-4. 사용자가 광고 소재 이미지를 제공했다면 `./dist/assets/hero.webp`(또는 원본 이미지)로 복사해 히어로 섹션에 배치한다. 이미지가 없다면 깨진 빈 박스나 스톡 URL을 넣지 말고 타이포그래피 중심 히어로로 깔끔하게 마감한다.
-5. `.smoke-test-state.json`의 `current_phase`를 `3`, `wireframe`을 선정 파일명으로 업데이트한다.
+3. **Path A (`cli_available: true`인 경우 — 기본 경로):**
+* HTML을 직접 작성하지 않는다. `assets/page-spec.example.json` 구조에 맞춰 루트에 `./page-spec.json`을 작성한다. (`config.web3formsKey`는 `"YOUR_WEB3FORMS_KEY"`, `config.pixelId`는 `"YOUR_PIXEL_ID"`로 임시 기입)
+* `node .agents/skills/smoke-test-landing/scripts/render-page.mjs`를 실행해 `./dist/index.html`과 `./dist/tracking-and-form.js`를 자동 생성한다.
+* 검증 오류가 출력되면 `page-spec.json`을 수정하고 통과할 때까지 다시 실행한다.
+
+
+4. **Path B (`cli_available: false`인 경우 — 우회 경로):**
+* `assets/fallback-app-light.html`을 `./dist/index.html`로 복사하고 모든 `{{...}}` 항목을 치환한다.
+* 후속 링크가 없으면 `post-submit-box` 내부의 `<a>` 태그를 제거한다.
+* `assets/tracking-and-form.js`를 `./dist/tracking-and-form.js`로 그대로 복사한다.
+
+
+5. `.smoke-test-state.json`의 `current_phase`를 `3`, `palette`, `visual_anchor`를 업데이트한다.
 
 ---
 
 ## Phase 3: Web3Forms + Meta Pixel 결정론적 배선
 
 1. `references/meta-signal-spec.md`를 읽는다.
-2. `assets/tracking-and-form.js`를 수정 없이 `./dist/tracking-and-form.js`로 복사한다.
-3. 사용자에게 아래 2가지 값을 요청한다.
+2. 사용자에게 아래 2가지 값을 요청한다.
 * **Web3Forms Access Key:** 아직 없다면 `https://web3forms.com`에서 이메일만 입력해 30초 만에 무료 키를 받도록 안내.
 * **Meta Pixel ID (숫자 15~16자리):** 아직 준비되지 않았다면 `"TEST_MODE"`로 임시 진행하되, 광고 집행 전 반드시 채워야 함을 경고.
 
 
-4. `./dist/index.html`의 `window.SMOKE_TEST_CONFIG` 블록에만 키, Pixel ID, `targetEvent`를 정확히 주입한다. 트래킹 로직을 즉흥 작성하지 않는다.
+3. 값 주입:
+* `cli_available: true`면 `./page-spec.json`의 `config` 객체(`web3formsKey`, `pixelId`, `targetEvent`)만 업데이트한 뒤 `node .agents/skills/smoke-test-landing/scripts/render-page.mjs`를 재실행한다.
+* `cli_available: false`면 `./dist/index.html`의 `window.SMOKE_TEST_CONFIG` 블록에만 `web3formsKey`, `pixelId`, `targetEvent`를 주입한다.
+
+
+4. 트래킹 로직은 절대 즉흥 수정하지 않는다.
 5. `.smoke-test-state.json`의 `current_phase`를 `4`로 업데이트한다.
 
 ---
@@ -100,7 +112,7 @@ description: >-
 
 2. **브라우저 시각·기능 검증:**
 * 내장 브라우저로 `./dist/index.html`을 모바일 뷰포트(390x844)로 연다.
-* `references/design-guardrails.md`의 **CRO 7단계 체크리스트**로 첫 화면 CTA 노출, 한글 줄바꿈, 대비, 입력 폼 마찰을 점검하고 발견된 결함을 **1회 일괄 수정**한다.
+* `references/design-guardrails.md`의 **CRO 7단계 체크리스트**로 첫 화면 CTA 노출, 한글 줄바꿈, 대비, 입력 폼 마찰을 점검한다. 수정이 필요하면 `page-spec.json`을 고쳐 `render-page.mjs`를 재실행(Path B는 HTML 직접 수정)한다.
 * 로컬 테스트 환경 가드(`[SmokeTest QA]`)가 작동하는지 확인하며 `PageView` → 50% 스크롤 `ViewContent` → 테스트 폼 제출 시 실제 Meta 서버로 전송되지 않고 콘솔에 목표 이벤트가 찍히는지 검증한다.
 
 

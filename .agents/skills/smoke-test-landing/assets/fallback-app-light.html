@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF; --surface: #F7F8FA; --card: #FFFFFF; --border: #E5E8EB;
+      --ink: #191F28; --muted: #4E5968; --subtle: #8B95A1;
+      --brand: #2563EB; --brand-hover: #1D4ED8; --brand-soft: #EFF6FF; --brand-text: #1D4ED8;
+      --inverse-bg: #191F28; --inverse-ink: #FFFFFF; --inverse-muted: #CBD5E1; --inverse-accent: #60A5FA;
+    }
+    body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; word-break: keep-all; overflow-wrap: break-word; background: var(--bg); color: var(--ink); }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+  <header class="border-b" style="background:var(--bg);border-color:var(--border)">
+    <div class="max-w-5xl mx-auto px-5 pt-10 pb-14 md:py-20">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold" style="background:var(--brand-soft);color:var(--brand-text)">
+            <span class="w-1.5 h-1.5 rounded-full" style="background:var(--brand)"></span>{{TARGET_BADGE}}
+          </div>
+          <h1 class="text-[30px] sm:text-[38px] font-extrabold leading-[1.22] tracking-[-0.03em]">{{HERO_HEADLINE}}</h1>
+          <p class="text-[16px] sm:text-[17px] leading-[1.65]" style="color:var(--muted)">{{HERO_SUBCOPY}}</p>
+          <a href="#apply" class="flex items-center justify-center w-full sm:w-auto sm:inline-flex px-7 min-h-[54px] rounded-2xl text-white font-bold text-base transition" style="background:var(--brand)">{{MAIN_CTA}}</a>
+        </div>
+        <div class="md:col-span-6">
+          <div class="rounded-3xl border p-5 space-y-4 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.12)]" style="background:var(--surface);border-color:var(--border)">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold" style="color:var(--subtle)">서비스 화면 예시</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:var(--brand-soft);color:var(--brand-text)">{{PREVIEW_BADGE}}</span>
+            </div>
+            <div class="rounded-2xl border p-5 space-y-3" style="background:var(--card);border-color:var(--border)">
+              <h2 class="text-base font-bold">{{PREVIEW_TITLE}}</h2>
+              <p class="text-sm leading-[1.6]" style="color:var(--muted)">{{PREVIEW_SUMMARY}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-16 md:py-24" style="background:var(--surface)">
+    <div class="max-w-5xl mx-auto px-5 space-y-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold leading-[1.32]">{{PROBLEM_TITLE}}</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-3xl border p-6 space-y-2" style="background:var(--card);border-color:var(--border)"><p class="text-xs font-bold" style="color:var(--brand-text)">01</p><p class="text-base font-bold">{{PROBLEM_1}}</p></div>
+        <div class="rounded-3xl border p-6 space-y-2" style="background:var(--card);border-color:var(--border)"><p class="text-xs font-bold" style="color:var(--brand-text)">02</p><p class="text-base font-bold">{{PROBLEM_2}}</p></div>
+        <div class="rounded-3xl border p-6 space-y-2" style="background:var(--card);border-color:var(--border)"><p class="text-xs font-bold" style="color:var(--brand-text)">03</p><p class="text-base font-bold">{{PROBLEM_3}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="value-prop" class="py-16 md:py-24" style="background:var(--bg)">
+    <div class="max-w-5xl mx-auto px-5 space-y-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold leading-[1.32]">{{SOLUTION_TITLE}}</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-3xl border p-6 space-y-2" style="background:var(--surface);border-color:var(--border)"><h3 class="text-lg font-bold">{{BENEFIT_1_TITLE}}</h3><p class="text-sm leading-[1.6]" style="color:var(--muted)">{{BENEFIT_1_DESC}}</p></div>
+        <div class="rounded-3xl border p-6 space-y-2" style="background:var(--surface);border-color:var(--border)"><h3 class="text-lg font-bold">{{BENEFIT_2_TITLE}}</h3><p class="text-sm leading-[1.6]" style="color:var(--muted)">{{BENEFIT_2_DESC}}</p></div>
+        <div class="rounded-3xl border p-6 space-y-2" style="background:var(--surface);border-color:var(--border)"><h3 class="text-lg font-bold">{{BENEFIT_3_TITLE}}</h3><p class="text-sm leading-[1.6]" style="color:var(--muted)">{{BENEFIT_3_DESC}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="py-16 md:py-24 border-t" style="background:var(--surface);border-color:var(--border)">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="rounded-[28px] border overflow-hidden shadow-[0_20px_50px_-24px_rgba(15,23,42,0.16)]" style="background:var(--card);border-color:var(--border)">
+        <div class="px-6 py-8 sm:px-10 space-y-2" style="background:var(--inverse-bg);color:var(--inverse-ink)">
+          <h2 class="text-2xl font-extrabold">{{OFFER_TITLE}}</h2>
+          <p class="text-sm sm:text-base" style="color:var(--inverse-muted)">{{OFFER_REASON}}</p>
+        </div>
+        <div class="px-6 py-8 sm:px-10">
+          <p class="text-base font-bold mb-5">{{CLOSING_HEADLINE}}</p>
+          <form id="smoke-test-form" class="space-y-4">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
+            <input type="email" name="contact" required placeholder="{{INPUT_PLACEHOLDER}}" class="w-full min-h-[52px] px-4 rounded-xl border text-base" style="background:var(--surface);border-color:var(--border)" />
+            <label class="flex items-start gap-2.5 text-xs cursor-pointer" style="color:var(--muted)">
+              <input type="checkbox" name="privacy_consent" required class="mt-0.5 w-4 h-4 shrink-0" style="accent-color:var(--brand)" />
+              <span>사전 안내 발송을 위한 개인정보 수집 및 이용에 동의합니다. (목적 달성 후 즉시 파기)</span>
+            </label>
+            <p id="form-error-msg" class="hidden text-xs text-red-500 font-semibold"></p>
+            <button type="submit" class="w-full min-h-[54px] rounded-xl text-white font-bold text-base" style="background:var(--brand)">{{FORM_CTA}}</button>
+          </form>
+          <div id="post-submit-box" class="hidden rounded-2xl border p-6 space-y-3" style="background:var(--brand-soft);border-color:var(--border)">
+            <p class="text-lg font-extrabold">{{SUBMIT_SUCCESS_TITLE}}</p>
+            <p class="text-sm leading-[1.6]" style="color:var(--muted)">{{SUBMIT_SUCCESS_DESC}}</p>
+            <a href="{{POST_SUBMIT_LINK}}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full min-h-[48px] rounded-xl border font-bold text-sm" style="background:var(--card);border-color:var(--ink)">{{POST_SUBMIT_CTA}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16" style="background:var(--bg)">
+    <div class="max-w-3xl mx-auto px-5 space-y-6">
+      <h2 class="text-xl font-extrabold">자주 묻는 질문</h2>
+      <div class="divide-y border-y" style="border-color:var(--border)">
+        <details class="py-5" open><summary class="font-bold text-base cursor-pointer list-none">Q1. {{FAQ_Q1}}</summary><p class="text-sm mt-2 leading-[1.6]" style="color:var(--muted)">{{FAQ_A1}}</p></details>
+        <details class="py-5"><summary class="font-bold text-base cursor-pointer list-none">Q2. {{FAQ_Q2}}</summary><p class="text-sm mt-2 leading-[1.6]" style="color:var(--muted)">{{FAQ_A2}}</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div id="mobile-sticky-cta" class="fixed bottom-0 inset-x-0 z-40 md:hidden border-t px-4 py-3" style="background:var(--bg);border-color:var(--border)">
+    <a href="#apply" class="flex items-center justify-center w-full min-h-[48px] rounded-xl text-white font-bold text-[15px]" style="background:var(--brand)">{{MAIN_CTA}}</a>
+  </div>
+
+  <script>
+    window.SMOKE_TEST_CONFIG = {
+      web3formsKey: "YOUR_WEB3FORMS_KEY",
+      pixelId: "YOUR_PIXEL_ID",
+      targetEvent: "Lead"
+    };
+  </script>
+  <script src="./tracking-and-form.js"></script>
+</body>
+</html>
