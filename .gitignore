@@ -69,3 +69,14 @@ build/
 # ==========================================
 .env
 .env*.local
+
+# ==========================================
+# 7. 스모크 테스트 워크숍 런타임 & 로컬 작업 파일
+# ==========================================
+.smoke-test-state.json
+smoke-test-context.md
+wrangler.jsonc
+.wrangler/
+*_Business_Planning_Log*.md
+refactor.md
+onlyfordev/
